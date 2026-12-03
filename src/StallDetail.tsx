@@ -1,5 +1,5 @@
 import ReactMarkdown from 'react-markdown'
-import { ArrowLeft, MapPin, Star, Utensils } from 'lucide-react'
+import { ArrowLeft, MapPin, Utensils } from 'lucide-react'
 import { photoUrl } from './catalogue'
 import type { Stall } from './catalogue'
 
@@ -26,15 +26,9 @@ export function StallDetail({ stall }: { stall: Stall }) {
           ? <img className="detail-cover" src={stall.cover} alt={stall.name + '实拍'} />
           : <div className="photo-placeholder detail-cover"><Utensils size={35} /><span>暂无窗口照片</span></div>}
         <section className="panel mail-summary" aria-labelledby="mail-summary-title">
-          <h2 id="mail-summary-title">评论区</h2>
-          <p className="muted">（根据大家发往邮箱的总结）</p>
-          <div className="mail-summary-stars" aria-label="星级暂未汇总">
-            <span className="mail-summary-star-icons" aria-hidden="true">
-              {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={23} />)}
-            </span>
-            <span>暂无星级汇总</span>
-          </div>
+          <h2 id="mail-summary-title">来信整理</h2>
           <p className="muted">暂无评论汇总，待站长整理后更新。</p>
+          <a className="back mail-link" href={location.pathname + '?page=about'}>了解如何通过邮件参与 <ArrowLeft className="forward-arrow" size={16} aria-hidden="true" /></a>
         </section>
       </div>
       <div className="detail-grid">

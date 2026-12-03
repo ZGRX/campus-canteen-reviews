@@ -18,7 +18,7 @@ export function About() {
         <p>我会每半个月维护更新一次网站，整理收到的资料和建议，补充用餐记录，并修正有误的信息。</p>
         <h3>想一起让这份指南更好用？</h3>
         <p>如果你发现窗口名称、位置等信息有误，有想让站长实地探访的窗口线索，或对网站功能有建议，欢迎发邮件联系。站长会将这些建议作为后续核实和更新的参考。</p>
-        <a className="contact-email" href="mailto:whattoeatat311@163.com">whattoeatat311@163.com</a>
+        <a className="contact-email" href="mailto:2869346336@qq.com">2869346336@qq.com</a>
       </section>
     </div>
   )

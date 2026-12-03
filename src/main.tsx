@@ -19,23 +19,21 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">跳到主要内容</a>
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href={location.pathname}><span className="brand-mark"><Utensils size={21} strokeWidth={2.3} /></span>觅食指南</a>
+          <a className="brand" href={location.pathname}><span className="brand-mark"><Utensils size={21} strokeWidth={2.3} /></span>觅食指南<span className="brand-campus">泰安校区</span></a>
+          <a className="header-participation" href={location.pathname + '?page=about'} aria-current={isAbout ? 'page' : undefined}>
+            <Mail size={17} aria-hidden="true" />
+            <span>为什么没有评论区？如何参与</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
           <nav aria-label="主导航">
             <a className="nav-link" href={location.pathname + '#stalls'}>食堂窗口</a>
-
           </nav>
         </div>
       </header>
-      <div className="shell notice-entry-wrap">
-        <a className="notice-entry" href={location.pathname + '?page=about'} aria-current={isAbout ? 'page' : undefined}>
-          <span className="notice-entry-icon"><Mail size={22} aria-hidden="true" /></span>
-          <span className="notice-entry-copy"><strong>为什么没有评论区？如何参与</strong><span>了解本站的个人记录方式，联系站长纠错、提建议</span></span>
-          <ArrowUpRight className="notice-entry-arrow" size={23} aria-hidden="true" />
-        </a>
-      </div>
-      <main className="shell">
+      <main className="shell" id="main-content" tabIndex={-1}>
         {isAbout ? <About /> : stall ? <StallDetail stall={stall} />
           : stallId ? <div className="empty"><h1>找不到这个窗口</h1><a className="button secondary" href={location.pathname}><ArrowLeft size={17} /> 返回首页</a></div>
           : <Directory />}

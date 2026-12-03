@@ -5,7 +5,6 @@ import type { Stall } from './catalogue'
 import { MealWheel } from './MealWheel'
 
 
-
 export function Directory() {
   const params = new URLSearchParams(location.search)
   const [query, setQuery] = useState(params.get('q') ?? '')
@@ -49,7 +48,6 @@ export function Directory() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <div className="hero-label"><MapPin size={15} aria-hidden="true" /> {taiAnCampus.name}</div>
           <h1 id="hero-title">今天食堂<br /><em>吃什么？</em></h1>
           <p>搜食堂窗口、看实拍和探店笔记，或者转一下选餐。</p>
           <form className="search" role="search" onSubmit={(event) => {
@@ -60,8 +58,9 @@ export function Directory() {
             <input aria-label="搜索窗口、食堂或菜品" placeholder="搜窗口、食堂或菜品…" value={query}
               onChange={(event) => { setQuery(event.target.value); setShowAll(false) }} />
             {query && <button type="button" className="icon-button" aria-label="清空搜索" onClick={() => setQuery('')}><X size={16} /></button>}
-            <button className="search-submit" aria-label="查看搜索结果"><ArrowDown size={18} /></button>
+            <button className="search-submit">搜索 <ArrowDown size={16} aria-hidden="true" /></button>
           </form>
+          {query.trim() && <a className="search-feedback" href="#stalls" aria-live="polite">找到 {matching.length} 个窗口，查看结果 <ArrowDown size={14} aria-hidden="true" /></a>}
           <a className="hero-wheel-link" href="#meal-wheel">试试随机选餐 <ArrowDown size={15} aria-hidden="true" /></a>
         </div>
         <a className="hero-image" href={detailUrl(stalls[0].id)} aria-label="查看巧心婆的酸辣猪肘面">
@@ -75,9 +74,16 @@ export function Directory() {
       <section id="stalls" className="directory" aria-labelledby="directory-title">
         <div className="section-heading">
           <div><h2 id="directory-title">{query.trim() ? '搜索结果' : '食堂窗口'}</h2>
-            <p aria-live="polite">{matching.length} 个窗口{hall ? ' · ' + halls.find((item) => item.id === hall)?.name : !query.trim() ? ' · ' + halls.length + ' 个食堂' : ''}</p></div>
+            <p aria-live="polite">{matching.length} 个窗口{hall ? ' · ' + halls.find((item) => item.id === hall)?.name : !query.trim() ? ' · ' + taiAnCampus.name + ' · ' + halls.length + ' 个食堂' : ''}</p></div>
 
         </div>
+        {query.trim() && (
+          <div className="result-search">
+            <label htmlFor="result-query">搜索关键词</label>
+            <input id="result-query" type="search" value={query} onChange={(event) => { setQuery(event.target.value); setShowAll(false) }} />
+            <button type="button" className="button secondary" onClick={() => { setQuery(''); setShowAll(false) }}>清空关键词</button>
+          </div>
+        )}
         <div className="filters" role="group" aria-label="按食堂筛选">
           <button type="button" aria-pressed={!hall} onClick={() => { setHall(''); setShowAll(false) }}>全部食堂</button>
           {halls.map((item) => (
@@ -117,7 +123,7 @@ function StallCard({ stall, href, eager }: {
           {stall.cover
             ? <img src={stall.cover} alt={stall.name + '实拍'} loading={eager ? 'eager' : 'lazy'} decoding="async" />
             : <div className="photo-placeholder"><Utensils size={30} aria-hidden="true" /><span>暂无窗口照片</span></div>}
-          <span className="hall-tag"><MapPin size={13} aria-hidden="true" />{stall.hall.campus.name} · {stall.hall.name}</span>
+          <span className="hall-tag"><MapPin size={13} aria-hidden="true" />{stall.hall.name}</span>
         </div>
         <div className="card-body">
           <p className="category">{stall.category}</p>

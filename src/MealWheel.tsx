@@ -15,7 +15,7 @@ export function MealWheel({ detailUrl }: { detailUrl: (id: string) => string }) 
   const pool = campusStalls.filter((stall) => !hall || stall.hall.id === hall)
   const segment = 360 / pool.length
   const colors = pool.map((_, index) => {
-    const color = index === pool.length - 1 && index % 2 === 0 ? '#ecd99d' : index % 2 === 0 ? '#d9efad' : '#478263'
+    const color = index === pool.length - 1 && index % 2 === 0 ? '#f6dfaf' : index % 2 === 0 ? '#ffdf8b' : '#b8302b'
     return `${color} ${index * segment}deg ${(index + 1) * segment}deg`
   })
 

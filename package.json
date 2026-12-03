@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "postbuild": "node scripts/check-built-css.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

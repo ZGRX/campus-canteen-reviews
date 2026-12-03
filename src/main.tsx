@@ -42,6 +42,7 @@ function App() {
       </main>
       <footer className="shell footer">
         <a className="brand" href={location.pathname}><Utensils size={17} /> 觅食指南</a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备2026075784号-1</a>
         <a href="https://github.com/ZGRX/campus-canteen-reviews">项目源码 <span aria-hidden="true">↗</span></a>
       </footer>
     </>

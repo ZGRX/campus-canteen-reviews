@@ -204,7 +204,7 @@ textarea { min-height: 86px; resize: vertical; font-size: 14px; }
 .mail-icon { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 11px; background: #e9f0e3; color: var(--green); margin-bottom: 12px; }
 .auth-dialog > p { margin: 8px 0 15px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
 .auth-dialog form { display: grid; gap: 10px; }
-.footer { border-top: 1px solid var(--line); min-height: 70px; color: var(--muted); font-size: 13px; }
+.footer { border-top: 1px solid var(--line); min-height: 70px; color: var(--muted); font-size: 13px; flex-wrap: wrap; padding-block: 18px; }
 .footer .brand { font-size: 15px; color: var(--forest); }
 .site-notice { margin-bottom: 36px; }
 .site-notice h3 { font-size: 16px; margin-top: 18px; }

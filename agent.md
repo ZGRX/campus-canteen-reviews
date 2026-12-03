@@ -76,3 +76,30 @@ Host canteen
 - 发布后逐一比对了所有本地 dist 文件与公网 HTTP 返回内容，首页、详情和关于页面直达地址通过。
 - Chrome 实际验证了搜索、转盘、邮箱链接、只读评论区、电脑左右布局、手机上下布局；未发现页面脚本报错。
 - 这次发布包含本地尚未提交的源代码改动；发布目录名不是 Git 提交号。需要同步 GitHub 时先检查并提交源代码。
+
+## 域名接入后续记录
+
+- 用户已告知网站备案完成，提供备案号 `鲁ICP备2026075784号-1`。网站页脚已按此号码展示并链接 `https://beian.miit.gov.cn/`。
+- Nginx 的 server_name 已加入 `311eat.cn` 和 `www.311eat.cn`，按 Host 请求验证能返回食堂网站。
+- 最近发布为 `releases/icp-2a9b0254`，上一版为 `releases/20261124-639dc04b`。
+- 本次权威 DNS 查询仍未返回根域名 A 记录。HTTPS 仍待配置，继续核对实际状态。
+
+## HTTPS 配置记录
+
+- `311eat.cn` 的权威 DNS 和公共 DNS 已返回 `47.97.9.252`。
+- Certbot 通过 snap 安装，命令为 `/snap/bin/certbot`，版本 5.10.0。
+- Let's Encrypt 证书覆盖 `311eat.cn`，路径 `/etc/letsencrypt/live/311eat.cn/fullchain.pem` 和 `privkey.pem`。证书账户联系邮箱使用站长提供的 `whattoeatat311@163.com`。
+- Nginx 已监听 TCP 443，启用 TLS 1.2/1.3，站点配置保存在原 campus-canteen 文件中。
+- 验证文件的稳定 webroot 为 `/var/lib/letsencrypt`，HTTP 路径 `/.well-known/acme-challenge/`；不要随静态版本切换移除此配置。
+- 自动续期定时器为 `snap.certbot.renew.timer`，已 enabled/active。续期部署钩子 `/etc/letsencrypt/renewal-hooks/deploy/reload-nginx` 会检查并重载 Nginx。
+- 已通过 `certbot renew --cert-name 311eat.cn --dry-run --run-deploy-hooks` 验证续期与部署钩子。
+- 服务器内部 HTTPS 返回 200 且证书校验通过。公网 443 连接仍超时，已请用户在 ECS 安全组入方向放行 TCP 443、来源 `0.0.0.0/0`。必须在放行后重新验证公网 HTTPS，之后再配置域名 HTTP 跳转 HTTPS。
+- 当前 HTTP 仍可访问；`www.311eat.cn` 尚未申请证书，需先核对该子域名 DNS。
+
+## HTTPS 公网验证完成
+
+- 用户放行安全组 TCP 443 后，公网 `https://311eat.cn/` 返回 200，TLS 证书校验通过。
+- Nginx HTTP 站点已配置 `return 301 https://311eat.cn$request_uri`；首页、关于页和详情页的查询参数跳转已验证。
+- `/.well-known/acme-challenge/` 保留 HTTP 直达用于续期，部署后已验证。
+- 公网 HTTPS 返回的 HTML、JS、CSS 与本地构建内容一致，Nginx 和续期定时器正常运行。
+- 现在对外分享 `https://311eat.cn/`。历史段落中的 DNS 未配置、公网 443 超时等状态已解决。
